@@ -1145,12 +1145,9 @@ const EVERY=3*3600e3;
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n).toLocaleString('en-US');
 const bar=document.querySelector('.tbar');
-const btn=document.createElement('button');btn.className='lvbt';btn.type='button';btn.textContent='⟳ Cập nhật';
+const btn=document.createElement('button');btn.className='lvbt';btn.type='button';btn.textContent='⟳ Refresh';
 const st=document.createElement('span');st.className='lvst';
 if(bar){bar.prepend(st);bar.prepend(btn)}
-const kw=document.querySelector('.kp4w');
-const pan=document.createElement('div');pan.className='lvp';pan.hidden=true;
-if(kw)kw.after(pan);
 const tile=name=>[...document.querySelectorAll('.kp4')].find(k=>(k.querySelector('.kh b')||{}).textContent===name);
 const setTile=(name,o,today,keepTot)=>{const k=tile(name);if(!k||!o||!o.tot)return;
   let [d,t]=o.tot;const em=k.querySelector('.kv em');
@@ -1164,23 +1161,16 @@ const setTile=(name,o,today,keepTot)=>{const k=tile(name);if(!k||!o||!o.tot)retu
   const mk=document.querySelector('.mk3[data-mk="'+name+'"] span');if(mk)mk.textContent=d+'/'+t+' · '+p+'%';};
 const render=D=>{
   setTile('ITR-B',D.kp.ITRB,D.dt.ITRB,true);setTile('SQCCL',D.kp.SQCCL,D.dt.SQCCL);setTile('Loop SQCL',D.kp.LOOP,D.dt.LOOP);
-  const P=D.plan||[],n=s=>P.filter(x=>x.st===s).length;
-  const td=new Date(D.today+'T00:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'2-digit',month:'short'});
-  pan.innerHTML='<div class="lh"><b>TODAY PLAN</b><small>'+esc(td)+' · live from DAILY PLAN</small><span class="ls">'+P.length+' rows · Plan <i>'+n('Plan')+'</i> · In progress <i>'+n('In progress')+'</i> · Done <i style="color:#86efac">'+n('Done')+'</i>'+
-    (D.con!=null?' &nbsp;|&nbsp; Concern open <i>'+D.con+'</i>':'')+(D.pl?' &nbsp;|&nbsp; Punch open <i>'+fmt(D.pl[0]-D.pl[1])+'</i>':'')+'</span></div>'+
-    (P.length?'<table><thead><tr><th style="width:44px">Train</th><th style="width:90px">Category</th><th style="width:110px">Sub-system</th><th>Item</th><th style="width:90px">Status</th></tr></thead><tbody>'+
-    P.map(x=>'<tr><td>'+esc(x.tr)+'</td><td>'+esc(x.cat)+'</td><td>'+esc(x.sys)+'</td><td class="it">'+x.it.map(esc).join('<br>')+'</td><td><span class="sx2 '+esc(String(x.st).split(' ')[0])+'">'+esc(x.st)+'</span></td></tr>').join('')+'</tbody></table>'
-    :'<div class="emp">No item planned for today in DAILY PLAN.</div>');
-  pan.hidden=false;dispatchEvent(new Event('resize'));};
+  };
 let last=0;
 const jsonp=u=>new Promise((ok,no)=>{const cb='gtcLive'+Date.now();const s=document.createElement('script');const t=setTimeout(()=>{no(new Error('timeout'));clean()},20000);
   const clean=()=>{delete window[cb];s.remove();clearTimeout(t)};window[cb]=d=>{ok(d);clean()};s.onerror=()=>{no(new Error('load'));clean()};s.src=u+(u.includes('?')?'&':'?')+'callback='+cb;document.head.appendChild(s)});
-const load=async()=>{if(!LIVE_URL){st.textContent='Live: chưa kết nối';st.className='lvst err';return}
-  btn.classList.add('busy');st.textContent='Đang cập nhật…';st.className='lvst';
+const load=async()=>{if(!LIVE_URL){st.textContent='Live: not connected';st.className='lvst err';return}
+  btn.classList.add('busy');st.textContent='Updating…';st.className='lvst';
   try{let D;try{const r=await fetch(LIVE_URL,{cache:'no-store'});D=await r.json()}catch(e){D=await jsonp(LIVE_URL)}
     if(!D||D.error)throw new Error(D&&D.error||'no data');
-    render(D);last=Date.now();st.textContent='Live · cập nhật '+D.at;st.className='lvst ok'}
-  catch(e){st.textContent='Live lỗi – bấm lại';st.className='lvst err'}
+    render(D);last=Date.now();st.textContent='Live · updated '+D.at;st.className='lvst ok'}
+  catch(e){st.textContent='Live error – click Refresh';st.className='lvst err'}
   finally{btn.classList.remove('busy')}};
 btn.addEventListener('click',load);
 setInterval(load,EVERY);
