@@ -914,6 +914,20 @@ tr.hidef{display:none!important}.tyc{font-style:normal;font-weight:800;font-size
 .tbar a:hover,.tbar button:hover{border-color:#f5c518}
 .mhint{display:none;color:#f5c518;font:600 13px/1.4 Arial,sans-serif;padding:10px 12px}
 @media (max-width:900px){.mhint{display:block}}
+
+.lvbt{font-size:14px!important}.lvbt.busy{opacity:.6;pointer-events:none}
+.lvst{display:inline-flex;align-items:center;color:#9fb3c8;font:600 12px Arial,sans-serif;padding:0 4px;white-space:nowrap}
+.lvst.ok{color:#3dffa0}.lvst.err{color:#fca5a5}
+.lvp{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px}
+.lvp .lh{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.lvp .lh b{color:var(--y);font-size:14px;letter-spacing:.08em}
+.lvp .lh small{color:var(--mut);font-size:11.5px}.lvp .lh .ls{margin-left:auto;font-size:12px;color:#cbd5e1}.lvp .lh .ls i{font-style:normal;font-weight:800}
+.lvp table{width:100%;border-collapse:collapse;margin-top:6px;font-size:12px}
+.lvp th{color:var(--mut);font-weight:700;text-align:left;padding:3px 6px;border-bottom:1px solid var(--line)}
+.lvp td{padding:3px 6px;border-bottom:1px solid #1b2430;color:#cbd5e1;vertical-align:top}
+.lvp td.it{color:#e6edf3}.lvp .sx2{font-weight:800;font-size:10.5px;padding:1px 8px;border-radius:10px;white-space:nowrap}
+.sx2.Done{background:#14532d;color:#86efac}.sx2.Plan{background:#1f2937;color:#9fb3c8}.sx2.In{background:#713f12;color:#fde68a}.sx2.Cancel{background:#3f3f46;color:#d4d4d8}
+.lvp .emp{color:var(--mut);font-size:12px;padding:6px 0}
+.kp4.lvu{box-shadow:0 0 0 1px #3dffa055}
 </style></head><body>
 <div class="tbar"><button class="pvab" type="button" onclick="pvaOpen()">&#128200; PLAN vs ACTUAL</button><a href="https://docs.google.com/spreadsheets/d/1zYAuGcqzngVx8H1JV9YX1uvE3PkKM-rh4ClKKAFAR_8/edit#gid=2040615866" target="_blank" rel="noopener">&#128203; DAILY PLAN</a><button class="cab" title="Collapse all" aria-label="Collapse all" style="font-size:20px;padding:0 12px">&#127968;</button></div><div class="zc"><button data-z="-" aria-label="zoom out">−</button><span id="zl">100%</span><button data-z="+" aria-label="zoom in">+</button><button data-z="fit">Fit</button></div><div class="wrap"><section class="slide on" data-i="1"><header><div><div class="kicker big">GTC DASHBOARD</div></div>
       <div class="stamp"><span>REPORT DATE</span><b>11-Dec-26</b></div></header><div class="p2w" style="transform-origin: 0px 0px;"><div class="kp4w"><div class="kp4"><div class="kh"><b>ITR-A</b><small>construction</small></div><div class="kv"><em>1,745</em> / 2,573<span class="kpc">68%</span></div><div class="pbar"><i style="width:68%"></i></div>
@@ -1124,4 +1138,53 @@ const lay=()=>{const sl=document.querySelector('.slide');if(!sl)return;const bar
  const bh=sl.querySelector('.bh2'),t1=th('E1'),t3=th('E3');if(bh&&t1){bh.style.paddingLeft='0';bh.style.paddingRight='0';const b=bh.getBoundingClientRect();bh.style.paddingLeft='0';const bl=bh.querySelector('.bhL');if(bl)bl.style.width=Math.max(0,(t1.getBoundingClientRect().right-b.left)/z+6-14)+'px';if(t3)bh.style.paddingRight=Math.max(0,(b.right-t3.getBoundingClientRect().right)/z+6)+'px'}
 };
 lay();addEventListener('resize',()=>setTimeout(lay,50));
-}</script><div id="pvaov" style="display:none;position:fixed;inset:0;z-index:9999;background:#0d1117"><button type="button" onclick="pvaClose()" style="position:absolute;top:10px;right:14px;z-index:2;height:36px;padding:0 14px;border-radius:9px;border:1px solid #475569;background:#1b2430;color:#f5c518;font:800 13px Arial,sans-serif;cursor:pointer">&#8592; DASHBOARD</button><iframe id="pvaif" title="Plan vs Actual" style="border:0;width:100%;height:100%;display:block"></iframe></div><script>function pvaOpen(){var f=document.getElementById("pvaif");if(!f.src)f.src="plan.html";document.getElementById("pvaov").style.display="block"}function pvaClose(){document.getElementById("pvaov").style.display="none"}</script></body></html>
+}</script><div id="pvaov" style="display:none;position:fixed;inset:0;z-index:9999;background:#0d1117"><button type="button" onclick="pvaClose()" style="position:absolute;top:10px;right:14px;z-index:2;height:36px;padding:0 14px;border-radius:9px;border:1px solid #475569;background:#1b2430;color:#f5c518;font:800 13px Arial,sans-serif;cursor:pointer">&#8592; DASHBOARD</button><iframe id="pvaif" title="Plan vs Actual" style="border:0;width:100%;height:100%;display:block"></iframe></div><script>function pvaOpen(){var f=document.getElementById("pvaif");if(!f.src)f.src="plan.html";document.getElementById("pvaov").style.display="block"}function pvaClose(){document.getElementById("pvaov").style.display="none"}</script>
+<script>{
+const LIVE_URL="https://script.google.com/macros/s/AKfycbw63bshLzC0iVt4Lpa8FX-3rV3cKa0tRUMm3NHTg8bOI0uVAY-tUpJJ1E1gxYhJ5Po4ZQ/exec";
+const EVERY=3*3600e3;
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n).toLocaleString('en-US');
+const bar=document.querySelector('.tbar');
+const btn=document.createElement('button');btn.className='lvbt';btn.type='button';btn.textContent='⟳ Cập nhật';
+const st=document.createElement('span');st.className='lvst';
+if(bar){bar.prepend(st);bar.prepend(btn)}
+const kw=document.querySelector('.kp4w');
+const pan=document.createElement('div');pan.className='lvp';pan.hidden=true;
+if(kw)kw.after(pan);
+const tile=name=>[...document.querySelectorAll('.kp4')].find(k=>(k.querySelector('.kh b')||{}).textContent===name);
+const setTile=(name,o,today,keepTot)=>{const k=tile(name);if(!k||!o||!o.tot)return;
+  let [d,t]=o.tot;const em=k.querySelector('.kv em');
+  if(keepTot){const kv0=k.querySelector('.kv').cloneNode(true);kv0.querySelectorAll('.kpc').forEach(x=>x.remove());const s=kv0.textContent.match(/\/\s*([\d,]+)/);const t0=s?+s[1].replace(/,/g,''):0;if(t0>t)t=t0;const d0=+(em.textContent.replace(/,/g,''))||0;if(d0>d)d=d0}
+  const p=t?Math.round(d/t*100):0;
+  k.querySelector('.kv').innerHTML='<em>'+fmt(d)+'</em> / '+fmt(t)+'<span class="kpc">'+p+'%</span>';
+  const pb=k.querySelector('.pbar i');if(pb)pb.style.width=p+'%';
+  const kt=k.querySelector('.kt');if(kt){const tr=[o.t1&&'T1 '+o.t1[0]+'/'+o.t1[1],o.t2&&'T2 '+o.t2[0]+'/'+o.t2[1],o.cm&&'Common '+o.cm[0]+'/'+o.cm[1]].filter(Boolean).join(' · ');
+    kt.innerHTML=(today?'<span class="up">+'+today+' today</span>':'<span class="mut">no change today</span>')+'<span class="ktr">'+esc(tr)+'</span>'}
+  k.classList.add('lvu');
+  const mk=document.querySelector('.mk3[data-mk="'+name+'"] span');if(mk)mk.textContent=d+'/'+t+' · '+p+'%';};
+const render=D=>{
+  setTile('ITR-B',D.kp.ITRB,D.dt.ITRB,true);setTile('SQCCL',D.kp.SQCCL,D.dt.SQCCL);setTile('Loop SQCL',D.kp.LOOP,D.dt.LOOP);
+  const P=D.plan||[],n=s=>P.filter(x=>x.st===s).length;
+  const td=new Date(D.today+'T00:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'2-digit',month:'short'});
+  pan.innerHTML='<div class="lh"><b>TODAY PLAN</b><small>'+esc(td)+' · live from DAILY PLAN</small><span class="ls">'+P.length+' rows · Plan <i>'+n('Plan')+'</i> · In progress <i>'+n('In progress')+'</i> · Done <i style="color:#86efac">'+n('Done')+'</i>'+
+    (D.con!=null?' &nbsp;|&nbsp; Concern open <i>'+D.con+'</i>':'')+(D.pl?' &nbsp;|&nbsp; Punch open <i>'+fmt(D.pl[0]-D.pl[1])+'</i>':'')+'</span></div>'+
+    (P.length?'<table><thead><tr><th style="width:44px">Train</th><th style="width:90px">Category</th><th style="width:110px">Sub-system</th><th>Item</th><th style="width:90px">Status</th></tr></thead><tbody>'+
+    P.map(x=>'<tr><td>'+esc(x.tr)+'</td><td>'+esc(x.cat)+'</td><td>'+esc(x.sys)+'</td><td class="it">'+x.it.map(esc).join('<br>')+'</td><td><span class="sx2 '+esc(String(x.st).split(' ')[0])+'">'+esc(x.st)+'</span></td></tr>').join('')+'</tbody></table>'
+    :'<div class="emp">No item planned for today in DAILY PLAN.</div>');
+  pan.hidden=false;dispatchEvent(new Event('resize'));};
+let last=0;
+const jsonp=u=>new Promise((ok,no)=>{const cb='gtcLive'+Date.now();const s=document.createElement('script');const t=setTimeout(()=>{no(new Error('timeout'));clean()},20000);
+  const clean=()=>{delete window[cb];s.remove();clearTimeout(t)};window[cb]=d=>{ok(d);clean()};s.onerror=()=>{no(new Error('load'));clean()};s.src=u+(u.includes('?')?'&':'?')+'callback='+cb;document.head.appendChild(s)});
+const load=async()=>{if(!LIVE_URL){st.textContent='Live: chưa kết nối';st.className='lvst err';return}
+  btn.classList.add('busy');st.textContent='Đang cập nhật…';st.className='lvst';
+  try{let D;try{const r=await fetch(LIVE_URL,{cache:'no-store'});D=await r.json()}catch(e){D=await jsonp(LIVE_URL)}
+    if(!D||D.error)throw new Error(D&&D.error||'no data');
+    render(D);last=Date.now();st.textContent='Live · cập nhật '+D.at;st.className='lvst ok'}
+  catch(e){st.textContent='Live lỗi – bấm lại';st.className='lvst err'}
+  finally{btn.classList.remove('busy')}};
+btn.addEventListener('click',load);
+setInterval(load,EVERY);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last>EVERY)load()});
+load();
+}</script>
+</body></html>
