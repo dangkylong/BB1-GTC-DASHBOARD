@@ -1171,7 +1171,7 @@ const load=async()=>{if(!LIVE_URL){st.textContent='Live: not connected';st.class
   try{let D;try{const r=await fetch(LIVE_URL,{cache:'no-store'});D=await r.json()}catch(e){D=await jsonp(LIVE_URL)}
     if(!D||D.error)throw new Error(D&&D.error||'no data');
     render(D);last=Date.now();st.textContent='Live · updated '+D.at;st.className='lvst ok'}
-  catch(e){st.textContent='Live error – click Refresh';st.className='lvst err'}
+  catch(e){console.warn('GTC live refresh failed',e);st.textContent='Data: '+((document.querySelector('.stamp b')||{}).textContent||'');st.className='lvst'}
   finally{btn.classList.remove('busy');fitBar()}};
 const fitBar=()=>{if(!bar)return;bar.style.zoom=1;const w=bar.scrollWidth;const z=Math.min(1,innerWidth/1600,(innerWidth-16)/w);bar.style.zoom=z<1?z.toFixed(3):''};
 addEventListener('resize',fitBar);fitBar();
